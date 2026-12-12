@@ -367,7 +367,12 @@ updateScore();
     displayPatients();
   }
 }
-
+let memoryLevel = 1;
+let memoryTimer = null;
+let memorySeconds = 0;
+let memoryMoves = 0;
+let memoryMatches = 0;
+let memoryFlipTimeout = null;
 function memoryGame() {
   document.getElementById("gameTitle").innerText =
     "🧠 Memory Matching";
