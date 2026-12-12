@@ -373,66 +373,13 @@ let memorySeconds = 0;
 let memoryMoves = 0;
 let memoryMatches = 0;
 let memoryFlipTimeout = null;
-function memoryGame() {
-  document.getElementById("gameTitle").innerText =
-    "🧠 Memory Matching";
-
-  document.getElementById("question").innerText =
-    "Find two matching pictures.";
-
-  let items = ["🍎","🐶","🌸","⭐","🍎","🐶","🌸","⭐"];
-  items.sort(() => Math.random() - 0.5);
-
-  let first = null;
-  let locked = false;
-  let matches = 0;
-
-  let area = document.getElementById("gameContent");
-  area.innerHTML = '<div class="cards" id="cards"></div>';
-
-  items.forEach((item, index) => {
-    let btn = document.createElement("button");
-    btn.className = "memory-card";
-    btn.innerText = "?";
-    btn.setAttribute("aria-label", "Hidden card " + (index + 1));
-
-    btn.onclick = function() {
-      if (locked || btn.disabled || btn === first) return;
-
-      btn.innerText = item;
-      btn.disabled = true;
-
-      if (!first) {
-        first = btn;
-      } else {
-        if (first.innerText === btn.innerText) {
-          matches++;
-          correctAnswer();
-          first = null;
-
-          if (matches === 4) {
-            document.getElementById("message").innerText =
-              "Amazing! You matched all the pictures! 🎉";
-          }
-        } else {
-          locked = true;
-          let previous = first;
-          first = null;
-
-          setTimeout(() => {
-            previous.innerText = "?";
-            btn.innerText = "?";
-            previous.disabled = false;
-            btn.disabled = false;
-            locked = false;
-          }, 1000);
-        }
-      }
-    };
-
-    document.getElementById("cards").appendChild(btn);
-  });
-}
+let memoryLevel = 1;
+let memoryTimer = null;
+let memorySeconds = 0;
+let memoryMoves = 0;
+let memoryMatches = 0;
+let memoryFlipTimeout = null;
+      
 
 let numberQuestions = [
   {q:"2, 4, 6, ?", a:["7","8","10"], correct:"8"},
